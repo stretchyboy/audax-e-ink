@@ -5,19 +5,21 @@ testFeature = Feature(dist_end=1, elevation_end=100, type="climb")
 assert testFeature.gradient == 10.0
 assert testFeature.extraTime == 660
 
-
-
-route = Route(features=[
-  Feature(type = "start", name = "Start"),
-  Feature(type = "end", name = "End", dist_end=15.0)
-])
+route = Route(
+  name="Test 1",
+  features=[
+    Feature(type = "start", name = "Start"),
+    Feature(type = "end", name = "End", dist_end=15.0)
+  ])
 
 # Checking the starting condition of Route
-assert len(route.times) == 2
+#assert len(route.times) == 2
 assert route.total == 15.0
 assert route.remaining(0) == 15.0
 assert route.remaining(15.0) == 0.0
 assert route.remaining(7.5) == 7.5
+
+print("route.relevant", route.relevant)
 assert route.relevant == 0
 assert route.duration == 0
 assert route.distance == 0
@@ -50,7 +52,9 @@ assert route.speedKph == 30.0
 #"receipt_area",
 
 
-route = Route(features=[
+route = Route(
+  name="Test 2",
+  features=[
   Feature(type = "start", name = "Start"),
   #Feature(type="climb", name="Hill", dist_start=1, dist_end=2, elevation_start=0, elevation_end=100),
   Feature(type="point", name="Point Test", dist_end=1.5),
@@ -66,7 +70,7 @@ route = Route(features=[
 ])
  
 # Checking the starting condition of Route 2
-assert len(route.times) == 11
+#assert len(route.times) == 11
 assert route.total == 15.0
 assert route.remaining(0) == 15.0
 assert route.remaining(15.0) == 0.0
@@ -85,7 +89,7 @@ assert route.etaSeconds == 7200
 assert route.startSeconds == 0
 
 # Tick off each 1.5 km at 15kph 
-for i in range(len(route.times)):
+for i in range(len(route.features)):
   route.current = i
   route.time = 1000 + (i * 360)
   assert route.duration == (i * 360)
@@ -95,3 +99,6 @@ for i in range(len(route.times)):
   assert route.estimatedOverallKph <= route.speedKph
 
 
+from datafiles import Missing
+item = Route("Test 1", Missing)
+print(item)

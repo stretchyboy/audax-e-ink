@@ -2,13 +2,15 @@ import gc
 import os
 import time
 import math
-import json
-from collections import namedtuple
-from json import JSONEncoder
 from dataclasses import dataclass, field
+from datafiles import datafile
+
+
+
 from typing import List
 
 # TODO : Proper timezone support not just adding 3600 seconds
+
 
 @dataclass
 class AppState():
@@ -29,6 +31,7 @@ def climbEstimate(VAM, climb, gradient):
     distance = (climb / (gradient / 100 ) )/1000
     seconds = minutes * 60
     return round(seconds)
+
 
 @dataclass
 class Feature():
@@ -70,9 +73,10 @@ class Feature():
     return 0
     
 def make_blank_times():
-  return [0] * 10000
+  return [0] * 20 # 100000
 
-@dataclass
+@datafile("store/routes/{self.name}.json")
+#@dataclass
 class Route():
   features: List[Feature] 
   times:    List[int] = field(default_factory=make_blank_times)
@@ -81,9 +85,10 @@ class Route():
   speeds:   Speeds = Speeds() 
   
 
-  def __post_init__(self):
-    self.times = self.times[:len(self.features)]
-
+  #def __post_init__(self):
+    #self.times = self.times[:len(self.features)]
+  #  pass
+    
   @property
   def total(self):
     if len(self.features):
