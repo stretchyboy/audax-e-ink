@@ -9,6 +9,7 @@ from badger2040 import WIDTH
 import network
 import machine
 from urllib import urequest
+import audax_lib
 
 # TODO : Proper timezone support not just adding 3600 seconds
 
@@ -261,4 +262,3 @@ while True:
         changed = False
         
     display.halt()
-

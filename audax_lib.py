@@ -1,30 +1,23 @@
-import gc
-import os
-import time
-import math
 from dataclasses import dataclass, field
 from datafiles import datafile
 
-
-
-from typing import List
-
+from typing import List, Dict
 # TODO : Proper timezone support not just adding 3600 seconds
 
+class Speed:
+    MIN   = 15.0
+    TARGET= 16.0
+    MAX   = 30.0
 
-@dataclass
+@datafile("store/appstate.json")
 class AppState():
-    times :             List[int]
-    current_ride:       int         = 0
-    current_feature:    int         = 0
-    
-        
-@dataclass
-class Speeds():
-    min:    float = 15
-    target: float = 16
-    max:    float = 30
+  current_ride  : str = ""
 
+@datafile("store/routestates/{self.name}.json")    
+class RouteState():
+    times           : Dict[str, int] 
+    name            : str = ""
+    current_feature : int = 0
 
 def climbEstimate(VAM, climb, gradient):
     minutes = (climb * 60) / VAM
@@ -72,23 +65,31 @@ class Feature():
       return 10 * 60
     return 0
     
+  @property
+  def id(self):
+    return self.name + str(self.dist_end)
+
 def make_blank_times():
   return [0] * 20 # 100000
 
 @datafile("store/routes/{self.name}.json")
-#@dataclass
 class Route():
   features: List[Feature] 
-  times:    List[int] = field(default_factory=make_blank_times)
+  #times:    List[int] = field(default_factory=make_blank_times)
   name:     str = ""
   current:  int = 0
-  speeds:   Speeds = Speeds() 
   
-
   #def __post_init__(self):
     #self.times = self.times[:len(self.features)]
   #  pass
-    
+  
+  def setState(self, routeState):
+    self.routeState = routeState
+
+  @property
+  def times(self):
+    return [0] * 20 # 100000
+  
   @property
   def total(self):
     if len(self.features):
@@ -98,6 +99,13 @@ class Route():
   def remaining(self, dist:float=0.0):
     return self.total - dist
 
+  '''
+  if (self.routeState):
+      if 
+      self.routeState
+    return 0.0
+    '''
+ 
   @property
   def time(self):
     return self.times[self.current]
@@ -153,7 +161,7 @@ class Route():
        id = self.relevant
     
     if self.duration == 0 :
-      return self.speeds.min / 3600  
+      return Speed.MIN / 3600  
   
     return self.distance / self.duration
 
@@ -181,11 +189,15 @@ class Route():
   @property
   def estimatedOverallKph(self):
     return self.total / (self.estimatedOverallSeconds / 3600)
-    
 
 
+route = Route(
+  name="Test 1",
+  features=[
+    Feature(type = "start", name = "Start"),
+    Feature(type = "end", name = "End", dist_end=15.0)
+  ])
 
-@dataclass
-class Routes():
-  routes:   List[Route]
-  current:  int = 0
+# Checking the starting condition of Route
+#assert len(route.times) == 2
+assert route.total == 15.0
