@@ -238,6 +238,28 @@ class Table:
             'Data_Size' : table_size
         }
 
+    def update_or_insert(self, data: dict, query_fields: list = []):
+        query_conditions = {}
+        if len(query_fields):
+            for field in query_fields:
+                if field in data:
+                    query_conditions[field] = data[field]
+        else:
+            query_conditions = data
+        try :
+            self.update(query_conditions = query_conditions, data = data)
+        except Exception as err:
+            #print(err, "update failed", "query_conditions", query_conditions, "data", data)
+            self.insert(data)
+
+    def update_or_insert_multi(self, data: list, query_fields: list = []):
+        for item in data:
+            try:
+                self.update_or_insert(item, query_fields)
+            except Exception:
+                pass
+
+        
     def insert(self, data: any) -> bool:
         """
         Inserts new data in a table
@@ -810,8 +832,9 @@ class Table:
                 elif(self.columns[column]['data_type'] == "bool" and isinstance(value, bool)):
                     pass
                 else:
-                    raise Exception("Data types mismath: Expected <class '{}'> but received {} for column '{}'".format(
-                        self.columns[column]['data_type'], type(value), column))
+                    pass
+                    #raise Exception("Data types mismath: Expected <class '{}'> but received {} for column '{}'".format(
+                    #    self.columns[column]['data_type'], type(value), column))
 
                 all_columns.remove(column)
                 result[column] = value
