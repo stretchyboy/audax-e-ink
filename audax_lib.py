@@ -11,13 +11,14 @@ except Exception:
 try:
     #"routes":[ { "name" : "Canterbury Day 1", "length" : 207, "speeds": { "min": 14.3, "target": 16, 
     db_object.create_table("routes", {
-            "name":			str, 
-            "length":		float, 
+            "name":			str,  
             "min_speed":	float,
             "target_speed":	float,
             "max_speed":	float,
             "vam": int,
-            "current": int
+            "current": int,
+            "displaying": int
+
     })
 except Exception:
     pass
@@ -25,8 +26,8 @@ except Exception:
 try:
     routes_table = db_object.open_table("routes")
     routes_table.update_or_insert_multi([    
-        { "name" : "Canterbury Day 1", "length" : 207.0, "min_speed": 14.3, "target_speed": 16.0,"max_speed":30.0, "vam": 234},
-        { "name" : "Canterbury Day 2", "length" : 200.0, "min_speed": 14.3, "target_speed": 16.0,"max_speed":30.0, "vam": 234}
+        { "name" : "Canterbury Day 1"},
+        { "name" : "Canterbury Day 2"}
     ])
 except Exception:
     pass
@@ -54,30 +55,32 @@ features_table = db_object.open_table("features")
 
 features_table.update_or_insert_multi([
     { "route":"Canterbury Day 1", "type": "start", "name":"JCT 600" },
-    { "route":"Canterbury Day 1", "type": "climb", "name":"Killamarsh", "dist_start": 21.0, "dist_end": 22.1, "elevation_start": 50, "elevation_end": 112 },
-    { "route":"Canterbury Day 1", "type": "climb", "name":"Bolsover", "dist_start": 29.1, "dist_end": 32.0, "elevation_start": 74, "elevation_end": 148, "gradient_max":0 },
-    { "route":"Canterbury Day 1", "type": "receipt_area", "name":"Gunthorpe", "dist_start": 75.5, "dist_end": 76.3 },
-    { "route":"Canterbury Day 1", "type": "receipt_area", "name":"Bingham", "dist_start": 82.0, "dist_end": 82.5, "description": "Eat?", "meal":True },
+    { "route":"Canterbury Day 1", "type": "climb", "name":"Killamarsh", "dist_start": 15.0, "dist_end": 16.0, "elevation_start": 100, "elevation_end": 200 },
+    { "route":"Canterbury Day 1", "type": "climb", "name":"Bolsover", "dist_start": 31.0, "dist_end": 32.0, "elevation_start": 100, "elevation_end": 150, "gradient_max":0 },
+    { "route":"Canterbury Day 1", "type": "receipt_area", "name":"Gunthorpe", "dist_start": 63.0, "dist_end": 64.0 },
+    { "route":"Canterbury Day 1", "type": "receipt_area", "name":"Bingham", "dist_start": 79.0, "dist_end": 80.0, "description": "Eat?", "meal":True },
     { "route":"Canterbury Day 1", "type": "climb", "name":"Harby to Eastwell", "dist_start": 92.0, "dist_end": 96.5, "elevation_start": 37, "elevation_end": 125, "gradient_max":0 },
     { "route":"Canterbury Day 1", "type": "receipt_area", "name":"Stamford", "dist_start": 138.0, "dist_end": 140.0, "description": "On the plan" },
-    { "route":"Canterbury Day 1", "type": "receipt_area", "name":"Ortongate Centre", "dist_start": 159.8, "dist_end": 160.2, "description": "Eat and get breakfast?" },
-    { "route":"Canterbury Day 1", "type": "end", "name":"6 Sheepwash Way", "description": "Claire & Steve", "dist":207.0 },
+    { "route":"Canterbury Day 1", "type": "end", "name":"6 Sheepwash Way", "description": "Claire & Steve", "dist":160.0 },
     { "route":"Canterbury Day 2", "type": "start", "name":"6 Sheepwash Way", "description":"Start here" },
     { "route":"Canterbury Day 2", "type": "climb", "name":"Ickleton", "dist_start": 31.5, "dist_end": 35.20, "elevation_start": 42, "elevation_end": 112, "gradient_max":0 },
     { "route":"Canterbury Day 2", "type": "receipt_area", "name":"Chelmsford", "dist_start": 85.0, "dist_end": 86.0, "meal":True, "description": "Eat and get something for ferry" },
     { "route":"Canterbury Day 2", "type": "receipt_area", "name":"Tilbury", "dist_start": 128.0, "dist_end": 128.75, "description": "Ferry / serious snack" },
     { "route":"Canterbury Day 2", "type": "info", "name":"JCT 600", "dist": 10.0, "description": "The question?",  },
-    { "route":"Canterbury Day 2", "type": "end", "name":"Canterbury", "description": "Hotel", "dist":207.0 }
+    { "route":"Canterbury Day 2", "type": "end", "name":"Canterbury", "description": "Hotel", "dist":150.0 }
 ], ["route","type","name"])    
 
 FEATUREKEYS = ["route","type","name"]
 
 class Feature():
   data = {}
-
-  def __str__(self):
+  VAM = 100
+  speed_meters_ph = 16000 #16093
+  
+  def __repr__(self):
      return "%(route)s : %(type)s : %(name)s dist=%(dist)s" % {"route":self.route, "type":self.type, "name":self.name, "dist":self.dist}
   
+
   @property
   def type(self):
     return self.data["type"]
@@ -94,6 +97,7 @@ class Feature():
   def description(self):
     return self.data["description"]
   
+
   @property
   def dist_start(self):
     if "dist_start" in self.data and self.data["dist_start"] is not None:
@@ -150,7 +154,7 @@ class Feature():
   
   @time.setter
   def time(self, value):
-    self.data["time", float(value)]
+    self.data["time"] = float(value)
   
   @property
   def meal(self):
@@ -227,8 +231,8 @@ class Feature():
       return 0.0
     return 100 * (self.elevation_end - self.elevation_start) / self.length_m
   
-  def climbEstimate(self, VAM = 100):
-    minutes = (self.climb * 60) / VAM
+  def climb_estimate(self):
+    minutes = (self.climb * 60) / self.VAM
     distance = (self.climb / (self.gradient / 100 ) )/1000
     seconds = minutes * 60
     return round(seconds)
@@ -237,27 +241,13 @@ class Feature():
   def climb(self):
     return self.elevation_end - self.elevation_start
   
-  '''
-  def duration_estimate(self, VAM = 100, current_meters_per_hour = 16000):
-    standardSeconds = self.length_m / (current_meters_per_hour/3600)
+  @property
+  def extra_time(self):
+    if self.time :
+      return 0.0
     if self.type == "climb":
-      return standardSeconds + self.climbEstimate(VAM)
-    if self.meal :
-      return standardSeconds + ( 30 * 60 )
-    if self.type == "info":
-      return standardSeconds + ( 5 * 60 )
-    if self.type == "ferry":
-      return standardSeconds + ( 60 * 60 )    
-    if self.type in ["receipt","receipt_area"]:
-      return standardSeconds + ( 15 * 60 )
-    return 0
-  
-  '''
-  
-  def extraTime(self, VAM = 100, current_meters_per_hour = 16000):
-    if self.type == "climb":
-      seconds = self.climbEstimate(VAM)
-      standardSeconds = self.length_m / (current_meters_per_hour/3600)
+      seconds = self.climb_estimate()
+      standardSeconds = self.length_m / (self.speed_meters_ph/3600)
       return max(0.0, round(seconds-standardSeconds))
     if self.meal :
       return 30 * 60
@@ -265,27 +255,25 @@ class Feature():
       return 5 * 60
     if self.type == "ferry":
       return 60 * 60
-    
     if self.type in ["receipt","receipt_area"]:
       return 15 * 60
     return 0
 
 
 class Route():
-  features= [] 
-  name=     ""
-  current =   0
-  displayed =   0 #????
-  vam = 0
-
+  features =    []
+  data = {} 
+  dist_total = 0
+  
   @classmethod
   def load_by_name(cls, name):
     query_conditions = {"name" : name}
     data = routes_table.find(query_conditions)
     new_route = cls()
     #new_route.id = id
-    for key, item in data.items():
-      setattr(new_route, key, item)
+    #for key, item in data.items():
+    #  setattr(new_route, key, item)
+    new_route.data = data
     new_route.load_features()
     return new_route
     
@@ -293,35 +281,111 @@ class Route():
     self.features = []    
     for row in features_table.scan({"route":self.name}, show_row=True):
       new_feature = Feature.create_from_data(row)
+      new_feature.VAM = self.VAM
+      new_feature.speed_meters_ph = self.speed_meters_ph
       self.features.append(new_feature)
     self.features.sort()
+    if len(self.features) > 0:
+      self.dist_total = self.features[-1].dist_end
+    else:
+      self.dist_total = 0
 
   def __str__(self):
     out = []
     out.append(self.name)
     for feature in self.features:
-      print("feature", feature)
+      #print("feature", feature)
       out.append(str(feature).replace(self.name, ""))
+    
+    out.append(str(self.dist_total))
     return "\n".join(out)
 
   @property
-  def total(self):
-    if len(self.features):
+  def current(self):
+    if "current" in self.data and self.data["current"] is not None :
+      return self.data["current"]
+    return 0
+  
+  @current.setter
+  def current(self, val):
+    if (val > -1) and val < len(self.features):
+      self.data["current"] = val
+
+  def inc_current(self):
+    if "current" in self.data and self.data["current"] is not None :
+      self.data["current"] += 1
+    else:
+      self.data["current"] = 0 
+
+  @property
+  def displaying(self):
+    if "displaying" in self.data and self.data["displaying"] is not None :
+      return self.data["displaying"]
+    return 0
+
+  @property
+  def name(self):
+    return self.data["name"]
+  
+  '''
+  "name":			str,  
+  "min_speed":	float,
+  "target_speed":	float,
+  "max_speed":	float,
+  "vam": int,
+  "current": int,
+  "displaying": int'''
+
+
+  @property
+  def VAM(self):
+    if "vam" in self.data and self.data["vam"] is not None :
+      return self.data["vam"]
+    return 234
+  # "min_speed": 14.3, "target_speed": 16.0,"max_speed":30.0, "vam": 234
+  
+  @property
+  def min_speed(self):
+    if "min_speed" in self.data and self.data["min_speed"] is not None :
+      return float(self.data["min_speed"])
+    return 14.3
+
+  @property
+  def target_speed(self):
+    if "target_speed" in self.data and self.data["target_speed"] is not None :
+      return float(self.data["target_speed"])
+    return 18.0
+  
+  @property
+  def max_speed(self):
+    if "max_speed" in self.data and self.data["max_speed"] is not None :
+      return float(self.data["max_speed"])
+    return 30.0
+  
+  '''@property
+  def distance_total(self):
+    if len(self.features) > 0:
       return self.features[-1].dist_end
     return 0.0
+  ''' 
 
   def remaining_s(self, dist:float=0.0):
-    return self.total - dist
+    return self.dist_total - dist
 
   @property
   def time(self):
-    return self.times[self.current]
+    #print(([ f.time for f in self.features]))
+    return max([ f.time for f in self.features])
   
   @time.setter
   def time(self, t:int):
-    self.times[self.current] = t
-    #print("@time.setter", self.times)
-  
+    self.features[self.current].time = t
+    #print("@time.setter", self.current, self.features[self.current].time, len(self.features))
+    if(self.current < len(self.features)):
+      self.inc_current()
+    self.features[self.current].speed_meters_ph = self.speed_meters_ph
+    #print("@time.set", self.current)
+    
   '''
   @property
   def relevant(self):
@@ -336,63 +400,77 @@ class Route():
     return self.current
   ''' 
 
-
   @property
-  def distance(self, id = None):
-    if(id == None):
-      id = self.relevant
-    
-    return self.features[id].dist_end
-
-  @property
-  def startSeconds(self):
-    
-    if len(self.times):
-      if self.times[0]:
-        return self.times[0]
-      
-    return 0
+  def current_distance(self):
+    return self.distance(None)
   
+
+  def distance(self, row_id = None):
+    if(row_id == None):
+      row_id = self.current
+    #print("len(self.features) > id", len(self.features), row_id)
+    if len(self.features) > row_id :
+      return self.features[row_id].dist_end
+    return 0.0
+  
+  @property
+  def start_seconds(self):
+    if len(self.features):
+      return self.features[0].time  
+    return 0
+  '''
   @property
   def duration(self, id = None):
     if(id == None):
-       id = self.relevant
-    
-    if len(self.times):
-      if self.times[0]:
-        if self.times[id]:
-          return self.times[id] - self.times[0]
-    return 0    
+       id = self.current
+    #print("duration", id, "len(self.features)", len(self.features))
+    #print("self.features", self.features)
+    if len(self.features):
+      return self.features[id].time - self.features[0].time
+    return 0.0
+  '''
+
 
   @property
-  def speedKps(self):
+  def duration(self):
+    if len(self.features):
+      return self.time - self.features[0].time
+    return 0.0
+  
+
+  @property
+  def speed_meters_ph(self):
+    return self.speed_kph * 1000
+    
+  @property
+  def speed_kps(self):
     if self.duration == 0 :
-      return self.speeds.min / 3600  
-  
-    return self.distance / self.duration
+      return self.min_speed / 3600  
+    return self.current_distance / self.duration
 
   @property
-  def speedKph(self):
-    return self.speedKps *( 3600)
+  def speed_kph(self):
+    return self.speed_kps *( 3600)
   
+  def dist_remaining(self, dist):
+    return self.dist_total - dist
+
   @property
-  def estimatedOverallSeconds(self, id = None):
-    if(id == None):
-       id = self.relevant
+  def overall_seconds_estimated(self):
+    print("overall_seconds_estimated self.current_distance", self.current_distance)
+    remainingSeconds = self.dist_remaining(self.current_distance)/self.speed_kps
     
-    remainingSeconds = self.remaining(self.distance)/self.speedKps
-    
-    extras = [feature.extraTime for feature in self.features[id:]]
-    #print("extras", extras)
+    extras = [feature.extra_time for feature in self.features]
+    print("extras", extras)
 
     extraTotal = sum(extras)
     return self.duration + remainingSeconds + extraTotal
 
   @property
   def etaSeconds(self):
-    return self.startSeconds + self.estimatedOverallSeconds
+    return self.start_seconds + self.overall_seconds_estimated
 
   @property
   def estimatedOverallKph(self):
-    return self.total / (self.estimatedOverallSeconds / 3600)
+    return self.dist_total / (self.overall_seconds_estimated / 3600)
     
