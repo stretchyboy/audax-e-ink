@@ -76,10 +76,9 @@ class Feature():
   data = {}
   VAM = 100
   speed_meters_ph = 16000 #16093
-  
+    
   def __repr__(self):
      return "%(route)s : %(type)s : %(name)s dist=%(dist)s" % {"route":self.route, "type":self.type, "name":self.name, "dist":self.dist}
-  
 
   @property
   def type(self):
@@ -163,14 +162,14 @@ class Feature():
     return False
 
   @classmethod
-  def create_from_data(cls, data):
+  def create(cls, data):
     new_feature = cls()
-    new_feature.id = id
     new_feature.data = data
     '''
     for key, item in data.items():
       setattr(new_feature, key, item)
     '''
+    new_feature.save()
     return new_feature
   
   
@@ -207,7 +206,7 @@ class Feature():
   '''      
 
   def save(self):
-    features_table.update_or_insert(self.__dict__, FEATUREKEYS)
+    features_table.update_or_insert(self.data, FEATUREKEYS)
 
   def __lt__(self, other):
     # p1 < p2 calls p1.__lt__(p2)
@@ -266,6 +265,13 @@ class Route():
   dist_total = 0
   
   @classmethod
+  def create(cls, name):
+    new_route = cls()
+    new_route.data = { "name" : name }
+    routes_table.update_or_insert(new_route.data)
+    return new_route
+    
+  @classmethod
   def load_by_name(cls, name):
     query_conditions = {"name" : name}
     data = routes_table.find(query_conditions)
@@ -280,7 +286,7 @@ class Route():
   def load_features(self): 
     self.features = []    
     for row in features_table.scan({"route":self.name}, show_row=True):
-      new_feature = Feature.create_from_data(row)
+      new_feature = Feature.create(row)
       new_feature.VAM = self.VAM
       new_feature.speed_meters_ph = self.speed_meters_ph
       self.features.append(new_feature)
@@ -290,6 +296,10 @@ class Route():
     else:
       self.dist_total = 0
 
+  def add_feature(self, data):
+    data['route'] = self.name
+    feature = Feature.create(data)
+    
   def __str__(self):
     out = []
     out.append(self.name)
@@ -325,7 +335,9 @@ class Route():
 
   @property
   def name(self):
-    return self.data["name"]
+    if self.data and "name" in self.data:
+      return self.data["name"]
+    return "Default"
   
   '''
   "name":			str,  

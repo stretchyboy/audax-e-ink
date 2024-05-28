@@ -816,8 +816,8 @@ class Table:
                 ndata[k]=v
             data = ndata
             del(ndata)
-        try:
-            for column, value in data.items():
+        for column, value in data.items():
+            try:
                 column = column.lower()
                 # column_definition = self.columns[column]
                 # validate type/length
@@ -838,9 +838,10 @@ class Table:
 
                 all_columns.remove(column)
                 result[column] = value
-        except KeyError:
-            raise Exception("Column {} does not exist in {}".format(
-                column, self.name))
+            except KeyError:
+                pass
+                #raise Exception("Column {} does not exist in {}".format(
+                #    column, self.name))
 
         # now add default values
         if fill_missing:
