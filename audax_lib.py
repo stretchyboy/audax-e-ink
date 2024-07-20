@@ -8,6 +8,8 @@ try :
 except Exception:
     db_object = micropydatabase.Database.open("audax_db")
 
+TESTDATA = False
+
 try:
     #"routes":[ { "name" : "Canterbury Day 1", "length" : 207, "speeds": { "min": 14.3, "target": 16, 
     db_object.create_table("routes", {
@@ -25,10 +27,11 @@ except Exception:
 
 try:
     routes_table = db_object.open_table("routes")
-    routes_table.update_or_insert_multi([    
-        { "name" : "Canterbury Day 1"},
-        { "name" : "Canterbury Day 2"}
-    ])
+    if TESTDATA:
+      routes_table.update_or_insert_multi([    
+          { "name" : "Canterbury Day 1"},
+          { "name" : "Canterbury Day 2"}
+      ])
 except Exception:
     pass
 
@@ -45,30 +48,31 @@ try:
             "elevation_start":	int,
             "elevation_end":    int,
             "gradient_max":     int,
-            "time":             int
+            "time":             int,
+            "cat":				str,
     })
 except Exception:
     pass
     
 features_table = db_object.open_table("features")
 
-
-features_table.update_or_insert_multi([
-    { "route":"Canterbury Day 1", "type": "start", "name":"JCT 600" },
-    { "route":"Canterbury Day 1", "type": "climb", "name":"Killamarsh", "dist_start": 15.0, "dist_end": 16.0, "elevation_start": 100, "elevation_end": 200 },
-    { "route":"Canterbury Day 1", "type": "climb", "name":"Bolsover", "dist_start": 31.0, "dist_end": 32.0, "elevation_start": 100, "elevation_end": 150, "gradient_max":0 },
-    { "route":"Canterbury Day 1", "type": "receipt_area", "name":"Gunthorpe", "dist_start": 63.0, "dist_end": 64.0 },
-    { "route":"Canterbury Day 1", "type": "receipt_area", "name":"Bingham", "dist_start": 79.0, "dist_end": 80.0, "description": "Eat?", "meal":True },
-    { "route":"Canterbury Day 1", "type": "climb", "name":"Harby to Eastwell", "dist_start": 92.0, "dist_end": 96.5, "elevation_start": 37, "elevation_end": 125, "gradient_max":0 },
-    { "route":"Canterbury Day 1", "type": "receipt_area", "name":"Stamford", "dist_start": 138.0, "dist_end": 140.0, "description": "On the plan" },
-    { "route":"Canterbury Day 1", "type": "end", "name":"6 Sheepwash Way", "description": "Claire & Steve", "dist":160.0 },
-    { "route":"Canterbury Day 2", "type": "start", "name":"6 Sheepwash Way", "description":"Start here" },
-    { "route":"Canterbury Day 2", "type": "climb", "name":"Ickleton", "dist_start": 31.5, "dist_end": 35.20, "elevation_start": 42, "elevation_end": 112, "gradient_max":0 },
-    { "route":"Canterbury Day 2", "type": "receipt_area", "name":"Chelmsford", "dist_start": 85.0, "dist_end": 86.0, "meal":True, "description": "Eat and get something for ferry" },
-    { "route":"Canterbury Day 2", "type": "receipt_area", "name":"Tilbury", "dist_start": 128.0, "dist_end": 128.75, "description": "Ferry / serious snack" },
-    { "route":"Canterbury Day 2", "type": "info", "name":"JCT 600", "dist": 10.0, "description": "The question?",  },
-    { "route":"Canterbury Day 2", "type": "end", "name":"Canterbury", "description": "Hotel", "dist":150.0 }
-], ["route","type","name"])    
+if TESTDATA:
+  features_table.update_or_insert_multi([
+      { "route":"Canterbury Day 1", "type": "start", "name":"JCT 600" },
+      { "route":"Canterbury Day 1", "type": "climb", "name":"Killamarsh", "dist_start": 15.0, "dist_end": 16.0, "elevation_start": 100, "elevation_end": 200 },
+      { "route":"Canterbury Day 1", "type": "climb", "name":"Bolsover", "dist_start": 31.0, "dist_end": 32.0, "elevation_start": 100, "elevation_end": 150, "gradient_max":0 },
+      { "route":"Canterbury Day 1", "type": "receipt_area", "name":"Gunthorpe", "dist_start": 63.0, "dist_end": 64.0 },
+      { "route":"Canterbury Day 1", "type": "receipt_area", "name":"Bingham", "dist_start": 79.0, "dist_end": 80.0, "description": "Eat?", "meal":True },
+      { "route":"Canterbury Day 1", "type": "climb", "name":"Harby to Eastwell", "dist_start": 92.0, "dist_end": 96.5, "elevation_start": 37, "elevation_end": 125, "gradient_max":0 },
+      { "route":"Canterbury Day 1", "type": "receipt_area", "name":"Stamford", "dist_start": 138.0, "dist_end": 140.0, "description": "On the plan" },
+      { "route":"Canterbury Day 1", "type": "end", "name":"6 Sheepwash Way", "description": "Claire & Steve", "dist":160.0 },
+      { "route":"Canterbury Day 2", "type": "start", "name":"6 Sheepwash Way", "description":"Start here" },
+      { "route":"Canterbury Day 2", "type": "climb", "name":"Ickleton", "dist_start": 31.5, "dist_end": 35.20, "elevation_start": 42, "elevation_end": 112, "gradient_max":0 },
+      { "route":"Canterbury Day 2", "type": "receipt_area", "name":"Chelmsford", "dist_start": 85.0, "dist_end": 86.0, "meal":True, "description": "Eat and get something for ferry" },
+      { "route":"Canterbury Day 2", "type": "receipt_area", "name":"Tilbury", "dist_start": 128.0, "dist_end": 128.75, "description": "Ferry / serious snack" },
+      { "route":"Canterbury Day 2", "type": "info", "name":"JCT 600", "dist": 10.0, "description": "The question?",  },
+      { "route":"Canterbury Day 2", "type": "end", "name":"Canterbury", "description": "Hotel", "dist":150.0 }
+  ], ["route","type","name"])    
 
 FEATUREKEYS = ["route","type","name"]
 

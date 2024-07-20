@@ -28,7 +28,7 @@ db_table.delete_row(445)
 """
 import json as json
 import os
-
+FILLMISSING = False
 
 class OutOfMemoryError(Exception):
     opt = ''
@@ -846,6 +846,7 @@ class Table:
         # now add default values
         if fill_missing:
             for lefover_column in all_columns:
-                result[lefover_column] = None
+                if FILLMISSING == True:
+                    result[lefover_column] = None
 
         return result
