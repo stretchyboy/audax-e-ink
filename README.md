@@ -16,7 +16,8 @@ tests/              pytest suite (runs in Codespaces)
 ## Route JSON
 
 `audax_routes.json` is `{"routes":[{name, length, speeds, features[], track[]}]}`.
-Features: `start`, `climb` (`dist_start`, `dist_end`, `elevation_*`), `info` / `receipt` /
+Features: `start`, `climb` (`dist_start`, `dist_end`, `elevation_*`, optional
+`estimated_minutes`), `info` / `receipt` /
 `control` (`dist`), `receipt_area`, `end`. Optional `track` is
 `[{"km","lat","lon","ele"}]` and enables GPS snapping; `.gpx` files also work. Entries added
 at the start line carry `lat`/`lon` (interpolated from the track) and optional `closing` (`HH:MM`).
@@ -32,6 +33,7 @@ python3 phone_server/server.py [--port 8080] [--route file] [--mock auto|route|s
   (unless `phone_server/active_route.json` is newer), else the bundled sample.
 * GPS: `termux-location -p gps -r last`; if missing (e.g. Codespaces) a mock GPS walks along the track.
 * `GET /status.json` – compact status for the Badger (progress, speed, next event, upcoming, sleep hint).
+  For climbs, `estimated_minutes` is forwarded to the Badger and shown with the climb length, gradient and gain.
 * `GET/POST /edit` – start-line form; saved immediately to `phone_server/active_route.json`.
 * Env vars: `AUDAX_PORT`, `AUDAX_ROUTE`, `AUDAX_ROUTE_INDEX`, `AUDAX_MOCK`.
 

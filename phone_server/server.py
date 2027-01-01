@@ -424,6 +424,8 @@ class AudaxState:
                 ev["length_km"] = round(length, 1)
                 ev["gain_m"] = round(gain)
                 ev["avg_gradient_pct"] = round(100 * gain / (1000 * length), 1) if length else 0
+                if "estimated_minutes" in f:
+                    ev["estimated_minutes"] = f["estimated_minutes"]
             status["next_event"] = ev
             for f2, kind2, start2, _ in upcoming[1:4]:
                 tg = max(start2 - km_done, 0)

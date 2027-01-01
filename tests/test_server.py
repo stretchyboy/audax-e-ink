@@ -222,12 +222,13 @@ def test_status_climb_and_sleep_hints(tmp_path):
     track = out_and_back()
     gps = MockGPS(point_at_km=lambda km: server.point_at_km(track, km)[:2])
     feats = [{"type": "climb", "name": "Hill", "dist_start": 6, "dist_end": 8,
-              "elevation_start": 100, "elevation_end": 180}]
+              "elevation_start": 100, "elevation_end": 180, "estimated_minutes": 47}]
     state = make_state(track, feats, gps, tmp_path)
     gps.set_km(0.5)
     ev = state.build_status(NOW)["next_event"]
     assert ev["type"] == "climb"
     assert (ev["length_km"], ev["gain_m"], ev["avg_gradient_pct"]) == (2.0, 80, 4.0)
+    assert ev["estimated_minutes"] == 47
     assert state.build_status(NOW)["recommended_sleep_mins"] == 5
     gps.set_km(3.0)
     assert state.build_status(NOW)["recommended_sleep_mins"] == 2

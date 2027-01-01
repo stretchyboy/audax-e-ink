@@ -231,7 +231,12 @@ def showLive(status):
             display.text(ev["question"], 5, y, WIDTH, TEXT_SIZE)
             y += LINE_HEIGHT
         if "length_km" in ev:
-            display.text("{}km @ {}% +{}m".format(ev["length_km"], ev["avg_gradient_pct"], ev["gain_m"]), 5, y, WIDTH, TEXT_SIZE)
+            climb = "{}km @ {}% +{}m".format(
+                ev["length_km"], ev["avg_gradient_pct"], ev["gain_m"]
+            )
+            if "estimated_minutes" in ev:
+                climb += " ~{}m".format(ev["estimated_minutes"])
+            display.text(climb, 5, y, WIDTH, TEXT_SIZE)
             y += LINE_HEIGHT
     else:
         display.text("No more events", 5, y, WIDTH, TEXT_SIZE)
