@@ -1,0 +1,10 @@
+{"r": 21, "d": {"type": "start", "dist": 0.0, "route": "York Rally 100km Audax"}}
+{"r": 22, "d": {"type": "end", "dist": 104413.0759886625, "route": "York Rally 100km Audax"}}
+{"r": 23, "d": {"type": "start", "dist": 0.0, "route": "NEW North by North West 200k Part 1 2024"}}
+{"r": 24, "d": {"dist_start": 19030.1, "dist_end": 22685.1, "elevation_start": 152.2, "elevation_end": 281.5, "gradient_max": 10.9, "cat": "4", "name": "Green Moor Road, Green Moor, H", "type": "climb", "route": "NEW North by North West 200k Part 1 2024"}}
+{"r": 25, "d": {"dist_start": 65105.5, "dist_end": 72475.3, "elevation_start": 139.8, "elevation_end": 365.1, "gradient_max": 6.2, "cat": "3", "name": "Brighouse and Denholme Gate Ro", "type": "climb", "route": "NEW North by North West 200k Part 1 2024"}}
+{"r": 26, "d": {"dist_start": 82290.1, "dist_end": 83487.0, "elevation_start": 218.8, "elevation_end": 291.7, "gradient_max": 9.1, "cat": "-", "name": "Moorside Lane, Moor Side, Oxen", "type": "climb", "route": "NEW North by North West 200k Part 1 2024"}}
+{"r": 27, "d": {"dist_start": 87296.9, "dist_end": 90151.0, "elevation_start": 233.7, "elevation_end": 346.3, "gradient_max": 9.9, "cat": "4", "name": "New Laithe Road, Keighley, Bra", "type": "climb", "route": "NEW North by North West 200k Part 1 2024"}}
+{"r": 28, "d": {"dist_start": 103495.4, "dist_end": 104901.9, "elevation_start": 201.5, "elevation_end": 303.1, "gradient_max": 11.3, "cat": "4", "name": "Wheathead Lane, Blacko, Pendle", "type": "climb", "route": "NEW North by North West 200k Part 1 2024"}}
+{"r": 29, "d": {"dist_start": 138131.8, "dist_end": 141312.4, "elevation_start": 163.4, "elevation_end": 261.3, "gradient_max": 5.4, "cat": "4", "name": "Stainforth Lane, Stackhouse, S", "type": "climb", "route": "NEW North by North West 200k Part 1 2024"}}
+{"r": 30, "d": {"dist_start": 155094.5, "dist_end": 162295.7, "elevation_start": 285.5, "elevation_end": 433.6, "gradient_max": 5.0, "cat": "4", "name": "Blea Moor Road, Ingleton, Nort", "type": "climb", "route": "NEW North by North West 200k Part 1 2024"}}

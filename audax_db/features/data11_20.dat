@@ -1,0 +1,10 @@
+{"r": 11, "d": {"dist_start": 154353.3, "dist_end": 161498.4, "elevation_start": 285.6, "elevation_end": 433.3, "gradient_max": 5.1, "cat": "4", "name": "Blea Moor Road, Ingleton, Nort", "type": "climb", "route": "North by North West 200k Part 1 2024"}}
+{"r": 12, "d": {"dist_start": 172497.4, "dist_end": 177499.2, "elevation_start": 224.8, "elevation_end": 508.7, "gradient_max": 12.9, "cat": "3", "name": "Simonstone, High Abbotside, Ap", "type": "climb", "route": "North by North West 200k Part 1 2024"}}
+{"r": 13, "d": {"dist_start": 186294.2, "dist_end": 188116.3, "elevation_start": 326.9, "elevation_end": 413.4, "gradient_max": 8.2, "cat": "-", "name": "Stonesdale Lane, West Stonesda", "type": "climb", "route": "North by North West 200k Part 1 2024"}}
+{"r": 14, "d": {"dist_start": 189495.8, "dist_end": 192487.0, "elevation_start": 408.5, "elevation_end": 528.4, "gradient_max": 10.3, "cat": "4", "name": "Muker, North Yorkshire, Englan", "type": "climb", "route": "North by North West 200k Part 1 2024"}}
+{"r": 15, "d": {"type": "end", "dist": 211481.92608903884, "route": "North by North West 200k Part 1 2024"}}
+{"r": 16, "d": {"type": "start", "dist": 0.0, "route": "York Rally 100km Audax(1)"}}
+{"r": 17, "d": {"type": "end", "dist": 104413.0759886625, "route": "York Rally 100km Audax(1)"}}
+{"r": 18, "d": {"type": "start", "dist": 0.0, "route": "Canterbury Trip day 2"}}
+{"r": 19, "d": {"dist_start": 187895.3, "dist_end": 190481.3, "elevation_start": 8.0, "elevation_end": 97.0, "gradient_max": 9.1, "cat": "-", "name": "Staple Street Road, Hernhill, ", "type": "climb", "route": "Canterbury Trip day 2"}}
+{"r": 20, "d": {"type": "end", "dist": 202218.4524024015, "route": "Canterbury Trip day 2"}}

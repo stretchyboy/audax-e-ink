@@ -1,0 +1,10 @@
+{"r": 1, "d": {"type": "start", "dist": 0.0, "route": "Canterbury Trip day 1(1)"}}
+{"r": 2, "d": {"dist_start": 28871.6, "dist_end": 33322.9, "elevation_start": 74.0, "elevation_end": 172.0, "gradient_max": 5.5, "cat": "4", "name": "Shuttlewood Road, Old Bolsover", "type": "climb", "route": "Canterbury Trip day 1(1)"}}
+{"r": 3, "d": {"dist_start": 85721.6, "dist_end": 96371.0, "elevation_start": 28.0, "elevation_end": 160.0, "gradient_max": 12.5, "cat": "4", "name": "Harby Road, Langar cum Barnsto", "type": "climb", "route": "Canterbury Trip day 1(1)"}}
+{"r": 4, "d": {"type": "end", "dist": 206299.10366624407, "route": "Canterbury Trip day 1(1)"}}
+{"r": 5, "d": {"type": "start", "dist": 0.0, "route": "North by North West 200k Part 1 2024"}}
+{"r": 6, "d": {"dist_start": 19030.1, "dist_end": 22685.1, "elevation_start": 152.2, "elevation_end": 281.5, "gradient_max": 10.9, "cat": "4", "name": "Green Moor Road, Green Moor, H", "type": "climb", "route": "North by North West 200k Part 1 2024"}}
+{"r": 7, "d": {"dist_start": 64297.3, "dist_end": 71641.1, "elevation_start": 140.6, "elevation_end": 364.9, "gradient_max": 6.2, "cat": "3", "name": "Brighouse and Denholme Gate Ro", "type": "climb", "route": "North by North West 200k Part 1 2024"}}
+{"r": 8, "d": {"dist_start": 86485.4, "dist_end": 89316.8, "elevation_start": 234.0, "elevation_end": 346.6, "gradient_max": 10.0, "cat": "4", "name": "New Laithe Road, Keighley, Bra", "type": "climb", "route": "North by North West 200k Part 1 2024"}}
+{"r": 9, "d": {"dist_start": 102692.2, "dist_end": 104077.0, "elevation_start": 201.2, "elevation_end": 302.3, "gradient_max": 11.2, "cat": "4", "name": "Wheathead Lane, Blacko, Pendle", "type": "climb", "route": "North by North West 200k Part 1 2024"}}
+{"r": 10, "d": {"dist_start": 137297.6, "dist_end": 140510.3, "elevation_start": 163.2, "elevation_end": 261.5, "gradient_max": 5.5, "cat": "4", "name": "Stainforth Lane, Stackhouse, S", "type": "climb", "route": "North by North West 200k Part 1 2024"}}

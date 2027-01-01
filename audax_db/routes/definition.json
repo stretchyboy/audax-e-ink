@@ -1,0 +1,1 @@
+{"settings": {"rows_per_page": 10, "max_rows": 10000}, "columns": {"name": {"data_type": "str", "max_length": 10000}, "min_speed": {"data_type": "float"}, "target_speed": {"data_type": "float"}, "max_speed": {"data_type": "float"}, "vam": {"data_type": "int"}, "current": {"data_type": "int"}, "displaying": {"data_type": "int"}}}

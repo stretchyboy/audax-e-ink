@@ -1,0 +1,8 @@
+{"r": 31, "d": {"dist_start": 173292.6, "dist_end": 178333.4, "elevation_start": 224.5, "elevation_end": 508.5, "gradient_max": 12.7, "cat": "3", "name": "Simonstone, High Abbotside, Ap", "type": "climb", "route": "NEW North by North West 200k Part 1 2024"}}
+{"r": 32, "d": {"dist_start": 187101.3, "dist_end": 189176.2, "elevation_start": 326.9, "elevation_end": 413.5, "gradient_max": 7.7, "cat": "4", "name": "Stonesdale Lane, West Stonesda", "type": "climb", "route": "NEW North by North West 200k Part 1 2024"}}
+{"r": 33, "d": {"dist_start": 190297.9, "dist_end": 193321.1, "elevation_start": 408.0, "elevation_end": 527.9, "gradient_max": 10.0, "cat": "4", "name": "Muker, North Yorkshire, Englan", "type": "climb", "route": "NEW North by North West 200k Part 1 2024"}}
+{"r": 34, "d": {"type": "end", "dist": 212319.0091298729, "route": "NEW North by North West 200k Part 1 2024"}}
+{"r": 35, "d": {"type": "start", "dist": 0.0, "route": "Canterbury Trip day 1"}}
+{"r": 36, "d": {"dist_start": 28871.6, "dist_end": 33322.9, "elevation_start": 74.0, "elevation_end": 172.0, "gradient_max": 5.5, "cat": "4", "name": "Shuttlewood Road, Old Bolsover", "type": "climb", "route": "Canterbury Trip day 1"}}
+{"r": 37, "d": {"dist_start": 85727.6, "dist_end": 96377.4, "elevation_start": 28.0, "elevation_end": 160.0, "gradient_max": 12.5, "cat": "4", "name": "Harby Road, Langar cum Barnsto", "type": "climb", "route": "Canterbury Trip day 1"}}
+{"r": 38, "d": {"type": "end", "dist": 206305.84719534958, "route": "Canterbury Trip day 1"}}
